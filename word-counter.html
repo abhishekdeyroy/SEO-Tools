@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter & Text Analyzer | SEO Tools</title>
+    <meta name="description" content="Free real-time word counter and text analyzer. Count words, characters, sentences, and paragraphs instantly.">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --bg-color: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --glass-bg: rgba(30, 41, 59, 0.6);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.1), transparent 50%);
+        }
+        nav {
+            padding: 1.5rem 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+        }
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--text-main);
+        }
+        main {
+            flex: 1;
+            padding: 3rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .stat-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+            border-color: var(--primary);
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .editor-container {
+            position: relative;
+        }
+        textarea {
+            width: 100%;
+            height: 350px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+        textarea::placeholder {
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+        .toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+            gap: 1rem;
+        }
+        button {
+            background: var(--surface);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background: var(--surface-hover);
+            border-color: var(--text-muted);
+        }
+        button.primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+        }
+        button.primary:hover {
+            background: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Back to Tools
+        </a>
+    </nav>
+    <main>
+        <h1>Word Counter</h1>
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-value" id="words">0</div>
+                <div class="stat-label">Words</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="chars">0</div>
+                <div class="stat-label">Characters</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="chars-no-space">0</div>
+                <div class="stat-label">Chars (No Spaces)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="sentences">0</div>
+                <div class="stat-label">Sentences</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="paragraphs">0</div>
+                <div class="stat-label">Paragraphs</div>
+            </div>
+        </div>
+        <div class="editor-container">
+            <textarea id="text-input" placeholder="Type or paste your text here to begin analyzing..."></textarea>
+        </div>
+        <div class="toolbar">
+            <button id="clear-btn">Clear Text</button>
+            <button id="copy-btn" class="primary">Copy Text</button>
+        </div>
+    </main>
+    <script>
+        const textInput = document.getElementById('text-input');
+        const wordsEl = document.getElementById('words');
+        const charsEl = document.getElementById('chars');
+        const charsNoSpaceEl = document.getElementById('chars-no-space');
+        const sentencesEl = document.getElementById('sentences');
+        const paragraphsEl = document.getElementById('paragraphs');
+        const clearBtn = document.getElementById('clear-btn');
+        const copyBtn = document.getElementById('copy-btn');
+
+        function updateStats() {
+            const text = textInput.value;
+            
+            // Characters
+            charsEl.textContent = text.length;
+            
+            // Characters without spaces
+            charsNoSpaceEl.textContent = text.replace(/\s/g, '').length;
+            
+            // Words
+            const words = text.match(/\b[-?(\w+)?]+\b/gi);
+            wordsEl.textContent = words ? words.length : 0;
+            
+            // Sentences
+            const sentences = text.match(/[^\.!\?]+[\.!\?]+/g);
+            sentencesEl.textContent = text.trim() === '' ? 0 : (sentences ? sentences.length : 1);
+            if(text.trim() === '') sentencesEl.textContent = 0;
+            else if(!sentences && text.trim().length > 0) sentencesEl.textContent = 1;
+            
+            // Paragraphs
+            const paragraphs = text.split(/\n\s*\n/);
+            paragraphsEl.textContent = text.trim() === '' ? 0 : paragraphs.length;
+        }
+
+        textInput.addEventListener('input', updateStats);
+
+        clearBtn.addEventListener('click', () => {
+            textInput.value = '';
+            updateStats();
+            textInput.focus();
+        });
+
+        copyBtn.addEventListener('click', () => {
+            textInput.select();
+            document.execCommand('copy');
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+            }, 2000);
+        });
+
+        // Initialize focus
+        textInput.focus();
+    </script>
+</body>
+</html>
