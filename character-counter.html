@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter & Text Analyzer | SEO Tools</title>
+    <meta name="description" content="Free real-time character counter. Count letters, numbers, symbols, and whitespaces instantly.">
+    <style>
+        :root {
+            --primary: #f43f5e;
+            --primary-hover: #e11d48;
+            --bg-color: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --glass-bg: rgba(30, 41, 59, 0.6);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at bottom left, rgba(244, 63, 94, 0.1), transparent 50%);
+        }
+        nav {
+            padding: 1.5rem 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+        }
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--text-main);
+        }
+        main {
+            flex: 1;
+            padding: 3rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: var(--primary);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+            border-color: var(--primary);
+        }
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .editor-container {
+            position: relative;
+        }
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
+        }
+        textarea::placeholder {
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+        .toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+            gap: 1rem;
+        }
+        button {
+            background: var(--surface);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background: var(--surface-hover);
+            border-color: var(--text-muted);
+        }
+        button.primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+        }
+        button.primary:hover {
+            background: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Back to Tools
+        </a>
+    </nav>
+    <main>
+        <h1>Character Counter</h1>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="total">0</div>
+                <div class="stat-label">Total Characters</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="letters">0</div>
+                <div class="stat-label">Letters</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="numbers">0</div>
+                <div class="stat-label">Numbers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="symbols">0</div>
+                <div class="stat-label">Symbols</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="spaces">0</div>
+                <div class="stat-label">Whitespaces</div>
+            </div>
+        </div>
+        <div class="editor-container">
+            <textarea id="text-input" placeholder="Start typing to analyze character distribution..."></textarea>
+        </div>
+        <div class="toolbar">
+            <button id="clear-btn">Clear</button>
+            <button id="copy-btn" class="primary">Copy</button>
+        </div>
+    </main>
+    <script>
+        const textInput = document.getElementById('text-input');
+        const totalEl = document.getElementById('total');
+        const lettersEl = document.getElementById('letters');
+        const numbersEl = document.getElementById('numbers');
+        const symbolsEl = document.getElementById('symbols');
+        const spacesEl = document.getElementById('spaces');
+        const clearBtn = document.getElementById('clear-btn');
+        const copyBtn = document.getElementById('copy-btn');
+
+        function analyzeText() {
+            const text = textInput.value;
+            
+            totalEl.textContent = text.length;
+            
+            const lettersMatch = text.match(/[a-zA-Z]/g);
+            lettersEl.textContent = lettersMatch ? lettersMatch.length : 0;
+            
+            const numbersMatch = text.match(/[0-9]/g);
+            numbersEl.textContent = numbersMatch ? numbersMatch.length : 0;
+            
+            const spacesMatch = text.match(/\s/g);
+            spacesEl.textContent = spacesMatch ? spacesMatch.length : 0;
+            
+            // Symbols: Everything else that is not alphanumeric and not whitespace
+            const symbolsMatch = text.match(/[^a-zA-Z0-9\s]/g);
+            symbolsEl.textContent = symbolsMatch ? symbolsMatch.length : 0;
+        }
+
+        textInput.addEventListener('input', analyzeText);
+
+        clearBtn.addEventListener('click', () => {
+            textInput.value = '';
+            analyzeText();
+            textInput.focus();
+        });
+
+        copyBtn.addEventListener('click', () => {
+            textInput.select();
+            document.execCommand('copy');
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+            }, 2000);
+        });
+
+        // Initialize focus
+        textInput.focus();
+    </script>
+</body>
+</html>
