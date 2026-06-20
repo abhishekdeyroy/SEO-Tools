@@ -20,14 +20,14 @@ We are building one new tool every day. Track our progress below!
 |:---:|:---:|---|---|
 | **1** | ✅ | [Word Counter](./word-counter.html) | Count words, characters, sentences, and paragraphs in real-time. |
 | **2** | ✅ | [Character Counter](./character-counter.html) | Detailed character counting including letters, numbers, and symbols. |
-| **3** | ⏳ | Password Generator | Generate strong, secure passwords with custom criteria. |
-| **4** | ⏳ | QR Code Generator | Create custom QR codes from URLs or text. |
-| **5** | ⏳ | JSON Formatter | Format and validate JSON structures instantly. |
-| **6** | ⏳ | Meta Tag Generator | Build perfect SEO meta tags for any webpage. |
-| **7** | ⏳ | Robots.txt Generator | Easily create `robots.txt` files for crawlers. |
-| **8** | ⏳ | Sitemap Generator | Generate XML sitemaps for search engines. |
-| **9** | ⏳ | Slug Generator | Convert any title string into a URL-friendly slug. |
-| **10** | ⏳ | FAQ Schema Generator | Generate JSON-LD FAQ schema for rich snippets. |
+| **3** | ✅ | [Password Generator](./password-generator.html) | Generate strong, secure passwords with custom criteria. |
+| **4** | ✅ | [QR Code Generator](./qr-generator.html) | Create custom QR codes from URLs or text. |
+| **5** | ✅ | [JSON Formatter](./json-formatter.html) | Format and validate JSON structures instantly. |
+| **6** | ✅ | [Meta Tag Generator](./meta-generator.html) | Build perfect SEO meta tags for any webpage. |
+| **7** | ✅ | [Robots.txt Generator](./robots-generator.html) | Easily create `robots.txt` files for crawlers. |
+| **8** | ✅ | [Sitemap Generator](./sitemap-generator.html) | Generate XML sitemaps for search engines. |
+| **9** | ✅ | [Slug Generator](./slug-generator.html) | Convert any title string into a URL-friendly slug. |
+| **10** | ✅ | [FAQ Schema Generator](./faq-schema-generator.html) | Generate JSON-LD FAQ schema for rich snippets. |
 
 *(More tools to be announced...)*
 

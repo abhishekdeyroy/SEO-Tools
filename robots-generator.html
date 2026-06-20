@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robots.txt Generator | SEO Tools</title>
+    <style>
+        :root { --primary: #10b981; --bg: #0f172a; --surface: #1e293b; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 2rem; display: flex; flex-direction: column; min-height: 100vh; }
+        nav { margin-bottom: 1rem; }
+        nav a { color: var(--muted); text-decoration: none; }
+        h1 { color: var(--primary); margin-bottom: 1.5rem; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        @media(max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        input, select { width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+        .preview { background: var(--surface); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border); }
+        .code-box { background: #000; padding: 1rem; border-radius: 8px; font-family: monospace; white-space: pre-wrap; color: #a5b4fc; min-height: 200px; }
+        button { background: var(--primary); color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <nav><a href="index.html">← Back to Tools</a></nav>
+    <h1>Robots.txt Generator</h1>
+    <div class="grid">
+        <div>
+            <div class="form-group">
+                <label>Default Rule for all Robots (*)</label>
+                <select id="default-rule" onchange="generate()">
+                    <option value="Allow">Allow everything</option>
+                    <option value="Disallow">Disallow everything</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Disallow Path (e.g. /admin/)</label><input type="text" id="disallow" oninput="generate()" placeholder="/admin/"></div>
+            <div class="form-group"><label>Sitemap URL</label><input type="text" id="sitemap" oninput="generate()" placeholder="https://example.com/sitemap.xml"></div>
+        </div>
+        <div class="preview">
+            <h2>Generated robots.txt</h2>
+            <div class="code-box" id="output"></div>
+            <button onclick="copy()">Copy Text</button>
+        </div>
+    </div>
+    <script>
+        function generate() {
+            const rule = document.getElementById('default-rule').value;
+            const disallow = document.getElementById('disallow').value;
+            const sitemap = document.getElementById('sitemap').value;
+            
+            let txt = 'User-agent: *\n';
+            if (rule === 'Disallow') txt += 'Disallow: /\n';
+            if (disallow) txt += `Disallow: ${disallow}\n`;
+            if (sitemap) txt += `\nSitemap: ${sitemap}\n`;
+            
+            document.getElementById('output').innerText = txt;
+        }
+        function copy() {
+            navigator.clipboard.writeText(document.getElementById('output').innerText);
+            alert('Copied!');
+        }
+        generate();
+    </script>
+</body>
+</html>

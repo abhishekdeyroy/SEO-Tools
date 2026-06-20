@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Schema Generator | SEO Tools</title>
+    <style>
+        :root { --primary: #8b5cf6; --bg: #0f172a; --surface: #1e293b; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 2rem; display: flex; flex-direction: column; min-height: 100vh; }
+        nav { margin-bottom: 1rem; }
+        nav a { color: var(--muted); text-decoration: none; }
+        h1 { color: var(--primary); margin-bottom: 1.5rem; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        @media(max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+        .faq-item { background: var(--surface); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid var(--border); }
+        input, textarea { width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-top: 0.5rem; }
+        .preview { background: var(--surface); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border); }
+        .code-box { background: #000; padding: 1rem; border-radius: 8px; font-family: monospace; white-space: pre-wrap; color: #a5b4fc; min-height: 300px; }
+        button { background: var(--primary); color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 1rem; }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+    </style>
+</head>
+<body>
+    <nav><a href="index.html">← Back to Tools</a></nav>
+    <h1>FAQ Schema Generator</h1>
+    <div class="grid">
+        <div>
+            <div id="faq-list"></div>
+            <button class="btn-outline" onclick="addFaq()">+ Add Question</button>
+        </div>
+        <div class="preview">
+            <h2>Generated JSON-LD Schema</h2>
+            <div class="code-box" id="output"></div>
+            <button onclick="copy()">Copy Schema</button>
+        </div>
+    </div>
+    <script>
+        let faqs = [{q:'', a:''}];
+        function render() {
+            const list = document.getElementById('faq-list');
+            list.innerHTML = '';
+            faqs.forEach((faq, i) => {
+                list.innerHTML += `
+                    <div class="faq-item">
+                        <strong>Question ${i+1}</strong>
+                        <input type="text" placeholder="Question..." value="${faq.q}" oninput="update(${i}, 'q', this.value)">
+                        <textarea placeholder="Answer..." oninput="update(${i}, 'a', this.value)">${faq.a}</textarea>
+                    </div>`;
+            });
+            generate();
+        }
+        function addFaq() { faqs.push({q:'', a:''}); render(); }
+        function update(i, field, val) { faqs[i][field] = val; generate(); }
+        
+        function generate() {
+            const validFaqs = faqs.filter(f => f.q.trim() && f.a.trim());
+            if(validFaqs.length === 0) return document.getElementById('output').innerText = '';
+            
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": validFaqs.map(f => ({
+                    "@type": "Question",
+                    "name": f.q,
+                    "acceptedAnswer": { "@type": "Answer", "text": f.a }
+                }))
+            };
+            document.getElementById('output').innerText = `<script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n<\/script>`;
+        }
+        function copy() { navigator.clipboard.writeText(document.getElementById('output').innerText); alert('Copied!'); }
+        render();
+    </script>
+</body>
+</html>

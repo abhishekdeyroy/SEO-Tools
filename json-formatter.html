@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Formatter & Validator | SEO Tools</title>
+    <style>
+        :root { --primary: #eab308; --bg: #0f172a; --surface: #1e293b; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 2rem; display: flex; flex-direction: column; min-height: 100vh; }
+        nav { margin-bottom: 1rem; }
+        nav a { color: var(--muted); text-decoration: none; }
+        h1 { color: var(--primary); margin-bottom: 1rem; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; flex: 1; }
+        @media(max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+        textarea { width: 100%; height: 100%; min-height: 400px; background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 1rem; font-family: monospace; font-size: 0.9rem; border-radius: 8px; resize: none; }
+        .controls { display: flex; gap: 1rem; margin: 1rem 0; }
+        button { background: var(--primary); color: #000; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        #error-msg { color: #ef4444; margin-top: 1rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav><a href="index.html">← Back to Tools</a></nav>
+    <h1>JSON Formatter</h1>
+    <div class="controls">
+        <button onclick="format()">Format / Validate</button>
+        <button onclick="minify()" style="background: var(--surface); color: var(--text); border: 1px solid var(--border);">Minify</button>
+        <button onclick="copy()" style="background: var(--surface); color: var(--text); border: 1px solid var(--border);">Copy Result</button>
+    </div>
+    <div id="error-msg"></div>
+    <div class="grid">
+        <textarea id="input" placeholder="Paste your raw JSON here..."></textarea>
+        <textarea id="output" readonly placeholder="Formatted JSON will appear here..."></textarea>
+    </div>
+    <script>
+        function format() {
+            try {
+                const parsed = JSON.parse(document.getElementById('input').value);
+                document.getElementById('output').value = JSON.stringify(parsed, null, 4);
+                document.getElementById('error-msg').innerText = 'Valid JSON ✅';
+                document.getElementById('error-msg').style.color = '#22c55e';
+            } catch (e) {
+                document.getElementById('error-msg').innerText = 'Invalid JSON: ' + e.message;
+                document.getElementById('error-msg').style.color = '#ef4444';
+            }
+        }
+        function minify() {
+            try {
+                const parsed = JSON.parse(document.getElementById('input').value);
+                document.getElementById('output').value = JSON.stringify(parsed);
+                document.getElementById('error-msg').innerText = 'Minified ✅';
+            } catch (e) {}
+        }
+        function copy() {
+            document.getElementById('output').select();
+            document.execCommand('copy');
+        }
+    </script>
+</body>
+</html>
